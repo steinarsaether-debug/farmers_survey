@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Farmer Data Collection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 id="header-title">🌴 Comprehensive Farmer Data Collection</h1>
+                <p id="header-subtitle">Complete farmer registration and loan application form</p>
+                
+                <!-- Language Toggle -->
+                <div class="language-toggle">
+                    <button type="button" class="btn btn--sm lang-btn active" data-lang="en">English</button>
+                    <button type="button" class="btn btn--sm lang-btn" data-lang="id">Bahasa</button>
+                </div>
+                
+                <!-- Status Indicators -->
+                <div class="status-indicators">
+                    <span id="connection-status" class="status status--success">
+                        <span id="status-text">Online</span>
+                    </span>
+                    <span id="save-status" class="status status--info hidden">
+                        <span id="save-text">Saved</span>
+                    </span>
+                </div>
+                
+                <!-- Survey Management -->
+                <div class="survey-management">
+                    <div class="survey-info">
+                        <span id="survey-count">Survey 1 of 1</span>
+                        <button type="button" class="btn btn--sm btn--outline" id="addSurveyBtn">
+                            <span id="add-survey-text">+ Add Survey</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span id="step1-label">Personal</span>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span id="step2-label">Family</span>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span id="step3-label">Financial</span>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <span id="step4-label">Farm</span>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-number">5</div>
+                    <span id="step5-label">KYC</span>
+                </div>
+                <div class="step" data-step="6">
+                    <div class="step-number">6</div>
+                    <span id="step6-label">Loan</span>
+                </div>
+                <div class="step" data-step="7">
+                    <div class="step-number">7</div>
+                    <span id="step7-label">Documents</span>
+                </div>
+                <div class="step" data-step="8">
+                    <div class="step-number">8</div>
+                    <span id="step8-label">GPS Survey</span>
+                </div>
+                <div class="step" data-step="9">
+                    <div class="step-number">9</div>
+                    <span id="step9-label">Review</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <main class="main-content">
+            <form id="farmerForm" class="farmer-form">
+                
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active" id="step-1">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="personal-title">Personal Information</h2>
+                            <p id="personal-subtitle">Basic personal details and identity verification</p>
+                        </div>
+                        <div class="card__body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName" class="form-label" id="fullname-label">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" class="form-control" required>
+                                    <div class="error-message" id="fullName-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nik" class="form-label" id="nik-label">NIK (16-digit ID Number) *</label>
+                                    <input type="text" id="nik" name="nik" class="form-control" pattern="[0-9]{16}" maxlength="16" required>
+                                    <div class="error-message" id="nik-error"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="birthDate" class="form-label" id="birthdate-label">Birth Date *</label>
+                                    <input type="date" id="birthDate" name="birthDate" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="birthPlace" class="form-label" id="birthplace-label">Birth Place *</label>
+                                    <input type="text" id="birthPlace" name="birthPlace" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gender" class="form-label" id="gender-label">Gender *</label>
+                                    <select id="gender" name="gender" class="form-control" required>
+                                        <option value="" id="select-gender">Select Gender</option>
+                                        <option value="male" id="male-option">Male</option>
+                                        <option value="female" id="female-option">Female</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ethnicity" class="form-label" id="ethnicity-label">Ethnicity</label>
+                                    <input type="text" id="ethnicity" name="ethnicity" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="maritalStatus" class="form-label" id="marital-label">Marital Status *</label>
+                                    <select id="maritalStatus" name="maritalStatus" class="form-control" required>
+                                        <option value="" id="select-marital">Select Status</option>
+                                        <option value="single" id="single-option">Single</option>
+                                        <option value="married" id="married-option">Married</option>
+                                        <option value="divorced" id="divorced-option">Divorced</option>
+                                        <option value="widowed" id="widowed-option">Widowed</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="education" class="form-label" id="education-label">Education Level</label>
+                                    <select id="education" name="education" class="form-control">
+                                        <option value="" id="select-education">Select Education</option>
+                                        <option value="primary" id="primary-option">Primary School</option>
+                                        <option value="secondary" id="secondary-option">Junior High School</option>
+                                        <option value="high" id="high-option">Senior High School</option>
+                                        <option value="vocational" id="vocational-option">Vocational School</option>
+                                        <option value="diploma" id="diploma-option">Diploma</option>
+                                        <option value="bachelor" id="bachelor-option">Bachelor's Degree</option>
+                                        <option value="master" id="master-option">Master's Degree</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label" id="phone-label">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control" pattern="^(\+62|62|0)[0-9]{9,13}$" required>
+                                    <div class="error-message" id="phone-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email" class="form-label" id="email-label">Email Address</label>
+                                    <input type="email" id="email" name="email" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="address" class="form-label" id="address-label">Complete Address *</label>
+                                <textarea id="address" name="address" class="form-control" rows="3" required></textarea>
+                                <div class="error-message" id="address-error"></div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="village" class="form-label" id="village-label">Village/Desa</label>
+                                    <input type="text" id="village" name="village" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="district" class="form-label" id="district-label">District/Kecamatan</label>
+                                    <input type="text" id="district" name="district" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city" class="form-label" id="city-label">City/Kabupaten</label>
+                                    <input type="text" id="city" name="city" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="province" class="form-label" id="province-label">Province</label>
+                                    <input type="text" id="province" name="province" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <h4 id="emergency-contact-title">Emergency Contact</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="emergencyName" class="form-label" id="emergency-name-label">Contact Name</label>
+                                    <input type="text" id="emergencyName" name="emergencyName" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emergencyPhone" class="form-label" id="emergency-phone-label">Contact Phone</label>
+                                    <input type="tel" id="emergencyPhone" name="emergencyPhone" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="emergencyRelation" class="form-label" id="emergency-relation-label">Relationship</label>
+                                <input type="text" id="emergencyRelation" name="emergencyRelation" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Family Composition -->
+                <div class="form-step" id="step-2">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="family-title">Family Composition</h2>
+                            <p id="family-subtitle">Household members and family structure</p>
+                        </div>
+                        <div class="card__body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="householdSize" class="form-label" id="household-label">Total Household Size *</label>
+                                    <input type="number" id="householdSize" name="householdSize" class="form-control" min="1" max="20" required>
+                                    <div class="error-message" id="householdSize-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dependents" class="form-label" id="dependents-label">Number of Dependents</label>
+                                    <input type="number" id="dependents" name="dependents" class="form-control" min="0" max="15">
+                                </div>
+                            </div>
+                            
+                            <h4 id="spouse-info-title">Spouse Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="spouseName" class="form-label" id="spouse-name-label">Spouse Name</label>
+                                    <input type="text" id="spouseName" name="spouseName" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="spouseAge" class="form-label" id="spouse-age-label">Spouse Age</label>
+                                    <input type="number" id="spouseAge" name="spouseAge" class="form-control" min="0" max="100">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="spouseEducation" class="form-label" id="spouse-education-label">Spouse Education</label>
+                                    <select id="spouseEducation" name="spouseEducation" class="form-control">
+                                        <option value="" id="select-spouse-education">Select Education</option>
+                                        <option value="none" id="no-education-option">No Formal Education</option>
+                                        <option value="primary" id="spouse-primary-option">Primary School</option>
+                                        <option value="secondary" id="spouse-secondary-option">Junior High School</option>
+                                        <option value="high" id="spouse-high-option">Senior High School</option>
+                                        <option value="vocational" id="spouse-vocational-option">Vocational School</option>
+                                        <option value="diploma" id="spouse-diploma-option">Diploma</option>
+                                        <option value="bachelor" id="spouse-bachelor-option">Bachelor's Degree</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="spouseOccupation" class="form-label" id="spouse-occupation-label">Spouse Occupation</label>
+                                    <input type="text" id="spouseOccupation" name="spouseOccupation" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="spouseIncome" class="form-label" id="spouse-income-label">Spouse Monthly Income (IDR)</label>
+                                <input type="text" id="spouseIncome" name="spouseIncome" class="form-control currency-input">
+                            </div>
+                            
+                            <h4 id="children-info-title">Children Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="childrenUnder7" class="form-label" id="children-under7-label">Children Under 7</label>
+                                    <input type="number" id="childrenUnder7" name="childrenUnder7" class="form-control" min="0" max="10">
+                                </div>
+                                <div class="form-group">
+                                    <label for="children7to12" class="form-label" id="children-7to12-label">Children 7-12 years</label>
+                                    <input type="number" id="children7to12" name="children7to12" class="form-control" min="0" max="10">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="children13to15" class="form-label" id="children-13to15-label">Children 13-15 years</label>
+                                    <input type="number" id="children13to15" name="children13to15" class="form-control" min="0" max="10">
+                                </div>
+                                <div class="form-group">
+                                    <label for="children16to18" class="form-label" id="children-16to18-label">Children 16-18 years</label>
+                                    <input type="number" id="children16to18" name="children16to18" class="form-control" min="0" max="10">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="childrenOver18" class="form-label" id="children-over18-label">Children Over 18</label>
+                                <input type="number" id="childrenOver18" name="childrenOver18" class="form-control" min="0" max="10">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Financial Profile -->
+                <div class="form-step" id="step-3">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="financial-title">Financial Profile</h2>
+                            <p id="financial-subtitle">Income, expenses, and financial relationships</p>
+                        </div>
+                        <div class="card__body">
+                            <h4 id="income-section-title">Monthly Income Sources</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="farmIncome" class="form-label" id="farm-income-label">Farm Income (IDR) *</label>
+                                    <input type="text" id="farmIncome" name="farmIncome" class="form-control currency-input" required>
+                                    <div class="error-message" id="farmIncome-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nonFarmIncome" class="form-label" id="non-farm-income-label">Non-Farm Income (IDR)</label>
+                                    <input type="text" id="nonFarmIncome" name="nonFarmIncome" class="form-control currency-input">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="otherIncome" class="form-label" id="other-income-label">Other Income Sources (IDR)</label>
+                                    <input type="text" id="otherIncome" name="otherIncome" class="form-control currency-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="totalMonthlyIncome" class="form-label" id="total-income-label">Total Monthly Income (IDR) *</label>
+                                    <input type="text" id="totalMonthlyIncome" name="totalMonthlyIncome" class="form-control currency-input" required readonly>
+                                </div>
+                            </div>
+                            
+                            <h4 id="expenses-section-title">Monthly Expenses</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="householdExpenses" class="form-label" id="household-expenses-label">Household Expenses (IDR) *</label>
+                                    <input type="text" id="householdExpenses" name="householdExpenses" class="form-control currency-input" required>
+                                    <div class="error-message" id="householdExpenses-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="farmExpenses" class="form-label" id="farm-expenses-label">Farm Operating Expenses (IDR)</label>
+                                    <input type="text" id="farmExpenses" name="farmExpenses" class="form-control currency-input">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="loanPayments" class="form-label" id="loan-payments-label">Existing Loan Payments (IDR)</label>
+                                    <input type="text" id="loanPayments" name="loanPayments" class="form-control currency-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="totalMonthlyExpenses" class="form-label" id="total-expenses-label">Total Monthly Expenses (IDR) *</label>
+                                    <input type="text" id="totalMonthlyExpenses" name="totalMonthlyExpenses" class="form-control currency-input" required readonly>
+                                </div>
+                            </div>
+                            
+                            <h4 id="banking-section-title">Banking Relationships</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bankName" class="form-label" id="bank-name-label">Primary Bank</label>
+                                    <select id="bankName" name="bankName" class="form-control">
+                                        <option value="" id="select-bank">Select Bank</option>
+                                        <option value="bri">Bank BRI</option>
+                                        <option value="bni">Bank BNI</option>
+                                        <option value="bca">Bank BCA</option>
+                                        <option value="mandiri">Bank Mandiri</option>
+                                        <option value="btn">Bank BTN</option>
+                                        <option value="danamon">Bank Danamon</option>
+                                        <option value="cimb">Bank CIMB Niaga</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="accountNumber" class="form-label" id="account-number-label">Account Number</label>
+                                    <input type="text" id="accountNumber" name="accountNumber" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="accountLength" class="form-label" id="account-length-label">Account Age (years)</label>
+                                    <input type="number" id="accountLength" name="accountLength" class="form-control" min="0" max="50">
+                                </div>
+                                <div class="form-group">
+                                    <label for="savingsAmount" class="form-label" id="savings-amount-label">Current Savings (IDR)</label>
+                                    <input type="text" id="savingsAmount" name="savingsAmount" class="form-control currency-input">
+                                </div>
+                            </div>
+                            
+                            <h4 id="assets-section-title">Assets and Liabilities</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="landValue" class="form-label" id="land-value-label">Estimated Land Value (IDR)</label>
+                                    <input type="text" id="landValue" name="landValue" class="form-control currency-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="buildingValue" class="form-label" id="building-value-label">Building Value (IDR)</label>
+                                    <input type="text" id="buildingValue" name="buildingValue" class="form-control currency-input">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vehicleValue" class="form-label" id="vehicle-value-label">Vehicle Value (IDR)</label>
+                                    <input type="text" id="vehicleValue" name="vehicleValue" class="form-control currency-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="otherAssets" class="form-label" id="other-assets-label">Other Assets Value (IDR)</label>
+                                    <input type="text" id="otherAssets" name="otherAssets" class="form-control currency-input">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="totalDebt" class="form-label" id="total-debt-label">Total Outstanding Debt (IDR)</label>
+                                    <input type="text" id="totalDebt" name="totalDebt" class="form-control currency-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="insuranceCoverage" class="form-label" id="insurance-label">Insurance Coverage</label>
+                                    <select id="insuranceCoverage" name="insuranceCoverage" class="form-control">
+                                        <option value="" id="select-insurance">Select Coverage</option>
+                                        <option value="life" id="life-insurance">Life Insurance</option>
+                                        <option value="health" id="health-insurance">Health Insurance</option>
+                                        <option value="crop" id="crop-insurance">Crop Insurance</option>
+                                        <option value="multiple" id="multiple-insurance">Multiple Coverage</option>
+                                        <option value="none" id="no-insurance">No Insurance</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Farm Details -->
+                <div class="form-step" id="step-4">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="farm-title">Farm Details</h2>
+                            <p id="farm-subtitle">Land ownership, crops, and production information</p>
+                        </div>
+                        <div class="card__body">
+                            <h4 id="land-ownership-title">Land Ownership</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="totalLandArea" class="form-label" id="total-land-label">Total Land Area (hectares) *</label>
+                                    <input type="number" id="totalLandArea" name="totalLandArea" class="form-control" step="0.01" min="0.01" required>
+                                    <div class="error-message" id="totalLandArea-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productiveLandArea" class="form-label" id="productive-land-label">Productive Land Area (hectares) *</label>
+                                    <input type="number" id="productiveLandArea" name="productiveLandArea" class="form-control" step="0.01" min="0" required>
+                                    <div class="error-message" id="productiveLandArea-error"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="landOwnership" class="form-label" id="land-ownership-label">Land Ownership Status *</label>
+                                    <select id="landOwnership" name="landOwnership" class="form-control" required>
+                                        <option value="" id="select-ownership">Select Ownership</option>
+                                        <option value="owned-certificate" id="owned-certificate-option">Owned with Certificate</option>
+                                        <option value="owned-no-certificate" id="owned-no-certificate-option">Owned without Certificate</option>
+                                        <option value="rented" id="rented-option">Rented</option>
+                                        <option value="sharecropping" id="sharecropping-option">Sharecropping</option>
+                                        <option value="cooperative" id="cooperative-option">Cooperative</option>
+                                        <option value="other" id="other-ownership-option">Other</option>
+                                    </select>
+                                    <div class="error-message" id="landOwnership-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="certificateNumber" class="form-label" id="certificate-number-label">Certificate Number</label>
+                                    <input type="text" id="certificateNumber" name="certificateNumber" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <h4 id="crop-information-title">Crop Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mainCropType" class="form-label" id="main-crop-label">Main Crop Type *</label>
+                                    <select id="mainCropType" name="mainCropType" class="form-control" required>
+                                        <option value="" id="select-crop">Select Crop</option>
+                                        <option value="palm-oil">Palm Oil</option>
+                                        <option value="coconut">Coconut</option>
+                                        <option value="rubber">Rubber</option>
+                                        <option value="cocoa">Cocoa</option>
+                                        <option value="coffee">Coffee</option>
+                                        <option value="mixed-plantation">Mixed Plantation</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <div class="error-message" id="mainCropType-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="plantingYear" class="form-label" id="planting-year-label">Main Planting Year *</label>
+                                    <input type="number" id="plantingYear" name="plantingYear" class="form-control" min="1950" max="2025" required>
+                                    <div class="error-message" id="plantingYear-error"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="treeCount" class="form-label" id="tree-count-label">Number of Trees</label>
+                                    <input type="number" id="treeCount" name="treeCount" class="form-control" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="varietyType" class="form-label" id="variety-type-label">Variety/Type</label>
+                                    <input type="text" id="varietyType" name="varietyType" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <h4 id="production-data-title">Production Data</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="averageMonthlyProduction" class="form-label" id="avg-production-label">Average Monthly Production (kg) *</label>
+                                    <input type="number" id="averageMonthlyProduction" name="averageMonthlyProduction" class="form-control" step="0.1" min="0" required>
+                                    <div class="error-message" id="averageMonthlyProduction-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="peakProductionMonth" class="form-label" id="peak-production-label">Peak Production Month</label>
+                                    <select id="peakProductionMonth" name="peakProductionMonth" class="form-control">
+                                        <option value="">Select Month</option>
+                                        <option value="january">January</option>
+                                        <option value="february">February</option>
+                                        <option value="march">March</option>
+                                        <option value="april">April</option>
+                                        <option value="may">May</option>
+                                        <option value="june">June</option>
+                                        <option value="july">July</option>
+                                        <option value="august">August</option>
+                                        <option value="september">September</option>
+                                        <option value="october">October</option>
+                                        <option value="november">November</option>
+                                        <option value="december">December</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="averagePrice" class="form-label" id="avg-price-label">Average Selling Price per kg (IDR)</label>
+                                    <input type="text" id="averagePrice" name="averagePrice" class="form-control currency-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="marketingChannel" class="form-label" id="marketing-channel-label">Primary Marketing Channel</label>
+                                    <select id="marketingChannel" name="marketingChannel" class="form-control">
+                                        <option value="" id="select-marketing">Select Channel</option>
+                                        <option value="cooperative">Cooperative</option>
+                                        <option value="middleman">Middleman/Trader</option>
+                                        <option value="direct-mill">Direct to Mill</option>
+                                        <option value="direct-buyer">Direct to Buyer</option>
+                                        <option value="auction">Auction Market</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <h4 id="farming-practices-title">Farming Practices</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fertilizerUsage" class="form-label" id="fertilizer-usage-label">Fertilizer Usage</label>
+                                    <select id="fertilizerUsage" name="fertilizerUsage" class="form-control">
+                                        <option value="" id="select-fertilizer">Select Type</option>
+                                        <option value="organic-only">Organic Only</option>
+                                        <option value="chemical-only">Chemical Only</option>
+                                        <option value="mixed">Mixed (Organic + Chemical)</option>
+                                        <option value="minimal">Minimal Use</option>
+                                        <option value="none">No Fertilizer</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pestControlMethod" class="form-label" id="pest-control-label">Pest Control Method</label>
+                                    <select id="pestControlMethod" name="pestControlMethod" class="form-control">
+                                        <option value="" id="select-pest-control">Select Method</option>
+                                        <option value="integrated-pest-management">Integrated Pest Management</option>
+                                        <option value="biological">Biological Control</option>
+                                        <option value="chemical">Chemical Control</option>
+                                        <option value="organic">Organic Methods</option>
+                                        <option value="traditional">Traditional Methods</option>
+                                        <option value="none">No Pest Control</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="irrigationSystem" class="form-label" id="irrigation-system-label">Irrigation System</label>
+                                    <select id="irrigationSystem" name="irrigationSystem" class="form-control">
+                                        <option value="" id="select-irrigation">Select System</option>
+                                        <option value="rain-fed">Rain-fed</option>
+                                        <option value="gravity">Gravity Irrigation</option>
+                                        <option value="drip">Drip Irrigation</option>
+                                        <option value="sprinkler">Sprinkler</option>
+                                        <option value="pump">Pump System</option>
+                                        <option value="mixed">Mixed System</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sustainabilityPractices" class="form-label" id="sustainability-label">Sustainability Practices</label>
+                                    <select id="sustainabilityPractices" name="sustainabilityPractices" class="form-control">
+                                        <option value="" id="select-sustainability">Select Practice</option>
+                                        <option value="organic-certified">Organic Certified</option>
+                                        <option value="rspo-certified">RSPO Certified</option>
+                                        <option value="sustainable-practices">Sustainable Practices</option>
+                                        <option value="conservation-efforts">Conservation Efforts</option>
+                                        <option value="traditional">Traditional Methods</option>
+                                        <option value="conventional">Conventional Farming</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: KYC Compliance -->
+                <div class="form-step" id="step-5">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="kyc-title">KYC Compliance</h2>
+                            <p id="kyc-subtitle">Know Your Customer and Anti-Money Laundering verification</p>
+                        </div>
+                        <div class="card__body">
+                            <h4 id="source-funds-title">Source of Funds</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="primaryIncomeSource" class="form-label" id="primary-income-label">Primary Income Source *</label>
+                                    <select id="primaryIncomeSource" name="primaryIncomeSource" class="form-control" required>
+                                        <option value="" id="select-income-source">Select Source</option>
+                                        <option value="farming">Farming/Agriculture</option>
+                                        <option value="business">Own Business</option>
+                                        <option value="employment">Employment/Salary</option>
+                                        <option value="trading">Trading</option>
+                                        <option value="investment">Investment Returns</option>
+                                        <option value="inheritance">Inheritance</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <div class="error-message" id="primaryIncomeSource-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="incomeSourceDetails" class="form-label" id="income-source-details-label">Income Source Details</label>
+                                    <textarea id="incomeSourceDetails" name="incomeSourceDetails" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
+                            
+                            <h4 id="tax-info-title">Tax Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="npwp" class="form-label" id="npwp-label">NPWP Number</label>
+                                    <input type="text" id="npwp" name="npwp" class="form-control" pattern="[0-9]{15}" maxlength="15">
+                                    <div class="error-message" id="npwp-error"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="taxStatus" class="form-label" id="tax-status-label">Tax Filing Status</label>
+                                    <select id="taxStatus" name="taxStatus" class="form-control">
+                                        <option value="" id="select-tax-status">Select Status</option>
+                                        <option value="active">Active Tax Payer</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="exempt">Tax Exempt</option>
+                                        <option value="no-npwp">No NPWP</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <h4 id="business-info-title">Business Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessLicense" class="form-label" id="business-license-label">Business License Number</label>
+                                    <input type="text" id="businessLicense" name="businessLicense" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessType" class="form-label" id="business-type-label">Business Type</label>
+                                    <select id="businessType" name="businessType" class="form-control">
+                                        <option value="" id="select-business-type">Select Type</option>
+                                        <option value="individual">Individual Farmer</option>
+                                        <option value="family-business">Family Business</option>
+                                        <option value="partnership">Partnership</option>
+                                        <option value="cooperative-member">Cooperative Member</option>
+                                        <option value="corporation">Corporation</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <h4 id="aml-questionnaire-title">Anti-Money Laundering Questionnaire</h4>
+                            <div class="form-group">
+                                <label for="pepStatus" class="form-label" id="pep-status-label">Politically Exposed Person (PEP) Status *</label>
+                                <select id="pepStatus" name="pepStatus" class="form-control" required>
+                                    <option value="" id="select-pep-status">Select Status</option>
+                                    <option value="no">No, I am not a PEP</option>
+                                    <option value="domestic">Domestic PEP</option>
+                                    <option value="foreign">Foreign PEP</option>
+                                    <option value="family-member">Family Member of PEP</option>
+                                    <option value="close-associate">Close Associate of PEP</option>
+                                </select>
+                                <div class="error-message" id="pepStatus-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="riskProfile" class="form-label" id="risk-profile-label">Customer Risk Profile *</label>
+                                <select id="riskProfile" name="riskProfile" class="form-control" required>
+                                    <option value="" id="select-risk-profile">Select Risk Level</option>
+                                    <option value="low">Low Risk</option>
+                                    <option value="medium">Medium Risk</option>
+                                    <option value="high">High Risk</option>
+                                </select>
+                                <div class="error-message" id="riskProfile-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="suspiciousActivity" class="form-label" id="suspicious-activity-label">Any Suspicious Financial Activity to Report?</label>
+                                <select id="suspiciousActivity" name="suspiciousActivity" class="form-control">
+                                    <option value="no" id="no-suspicious">No</option>
+                                    <option value="yes" id="yes-suspicious">Yes</option>
+                                </select>
+                            </div>
+                            
+                            <h4 id="beneficial-ownership-title">Beneficial Ownership</h4>
+                            <div class="form-group">
+                                <label for="beneficialOwner" class="form-label" id="beneficial-owner-label">Are you the beneficial owner of this account? *</label>
+                                <select id="beneficialOwner" name="beneficialOwner" class="form-control" required>
+                                    <option value="" id="select-beneficial">Select Option</option>
+                                    <option value="yes">Yes, I am the beneficial owner</option>
+                                    <option value="no">No, someone else is the beneficial owner</option>
+                                </select>
+                                <div class="error-message" id="beneficialOwner-error"></div>
+                            </div>
+                            
+                            <div class="form-group" id="beneficialOwnerDetails" style="display: none;">
+                                <label for="beneficialOwnerName" class="form-label" id="beneficial-owner-name-label">Beneficial Owner Name</label>
+                                <input type="text" id="beneficialOwnerName" name="beneficialOwnerName" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Loan Application (Optional) -->
+                <div class="form-step" id="step-6">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="loan-title">Loan Application</h2>
+                            <p id="loan-subtitle">Optional loan application section (can be skipped by loan officer)</p>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="applyForLoan" name="applyForLoan">
+                                    <span class="checkmark"></span>
+                                    <span id="apply-loan-text">Apply for a loan</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="card__body" id="loanApplicationSection" style="display: none;">
+                            <h4 id="loan-details-title">Loan Details</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="loanAmount" class="form-label" id="loan-amount-label">Requested Loan Amount (IDR)</label>
+                                    <input type="text" id="loanAmount" name="loanAmount" class="form-control currency-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="loanPurpose" class="form-label" id="loan-purpose-label">Loan Purpose</label>
+                                    <select id="loanPurpose" name="loanPurpose" class="form-control">
+                                        <option value="" id="select-loan-purpose">Select Purpose</option>
+                                        <option value="working-capital">Working Capital</option>
+                                        <option value="equipment">Equipment Purchase</option>
+                                        <option value="land-expansion">Land Expansion</option>
+                                        <option value="replanting">Replanting</option>
+                                        <option value="infrastructure">Farm Infrastructure</option>
+                                        <option value="emergency">Emergency/Medical</option>
+                                        <option value="education">Education</option>
+                                        <option value="home-improvement">Home Improvement</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="loanTerm" class="form-label" id="loan-term-label">Requested Loan Term (months)</label>
+                                    <select id="loanTerm" name="loanTerm" class="form-control">
+                                        <option value="" id="select-loan-term">Select Term</option>
+                                        <option value="6">6 months</option>
+                                        <option value="12">12 months (1 year)</option>
+                                        <option value="18">18 months</option>
+                                        <option value="24">24 months (2 years)</option>
+                                        <option value="36">36 months (3 years)</option>
+                                        <option value="48">48 months (4 years)</option>
+                                        <option value="60">60 months (5 years)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="repaymentCapacity" class="form-label" id="repayment-capacity-label">Monthly Repayment Capacity (IDR)</label>
+                                    <input type="text" id="repaymentCapacity" name="repaymentCapacity" class="form-control currency-input">
+                                </div>
+                            </div>
+                            
+                            <h4 id="collateral-title">Collateral Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="collateralType" class="form-label" id="collateral-type-label">Collateral Type</label>
+                                    <select id="collateralType" name="collateralType" class="form-control">
+                                        <option value="" id="select-collateral">Select Collateral</option>
+                                        <option value="land-certificate">Land Certificate</option>
+                                        <option value="house">House/Building</option>
+                                        <option value="vehicle">Vehicle</option>
+                                        <option value="plantation">Plantation</option>
+                                        <option value="equipment">Farm Equipment</option>
+                                        <option value="gold">Gold/Jewelry</option>
+                                        <option value="savings">Savings Account</option>
+                                        <option value="guarantee">Personal Guarantee</option>
+                                        <option value="other">Other</option>
+                                        <option value="none">No Collateral</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="collateralValue" class="form-label" id="collateral-value-label">Estimated Collateral Value (IDR)</label>
+                                    <input type="text" id="collateralValue" name="collateralValue" class="form-control currency-input">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="collateralDescription" class="form-label" id="collateral-description-label">Collateral Description</label>
+                                <textarea id="collateralDescription" name="collateralDescription" class="form-control" rows="3"></textarea>
+                            </div>
+                            
+                            <h4 id="business-plan-title">Business Plan Summary</h4>
+                            <div class="form-group">
+                                <label for="loanUsagePlan" class="form-label" id="loan-usage-plan-label">How will you use the loan?</label>
+                                <textarea id="loanUsagePlan" name="loanUsagePlan" class="form-control" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="repaymentPlan" class="form-label" id="repayment-plan-label">Repayment Plan/Strategy</label>
+                                <textarea id="repaymentPlan" name="repaymentPlan" class="form-control" rows="3"></textarea>
+                            </div>
+                            
+                            <h4 id="risk-assessment-title">Risk Assessment</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="creditHistory" class="form-label" id="credit-history-label">Credit History</label>
+                                    <select id="creditHistory" name="creditHistory" class="form-control">
+                                        <option value="" id="select-credit-history">Select History</option>
+                                        <option value="excellent">Excellent</option>
+                                        <option value="good">Good</option>
+                                        <option value="fair">Fair</option>
+                                        <option value="poor">Poor</option>
+                                        <option value="no-history">No Credit History</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="defaultHistory" class="form-label" id="default-history-label">Any Previous Loan Defaults?</label>
+                                    <select id="defaultHistory" name="defaultHistory" class="form-control">
+                                        <option value="no" id="no-default">No</option>
+                                        <option value="yes" id="yes-default">Yes</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="references" class="form-label" id="references-label">References (Name and Contact)</label>
+                                <textarea id="references" name="references" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 7: Documentation -->
+                <div class="form-step" id="step-7">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="documents-title">Documentation</h2>
+                            <p id="documents-subtitle">Upload photos of required documents and farm images</p>
+                        </div>
+                        <div class="card__body">
+                            <h4 id="identity-docs-title">Identity Documents</h4>
+                            <div class="upload-section">
+                                <div class="form-group">
+                                    <label class="form-label" id="ktp-photo-label">KTP (ID Card) Photo *</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="ktpPhoto" name="ktpPhoto" accept="image/*" required>
+                                        <label for="ktpPhoto" class="file-label">
+                                            <span id="choose-ktp">📷 Choose File or Take Photo</span>
+                                        </label>
+                                        <div class="file-preview" id="ktpPhotoPreview"></div>
+                                    </div>
+                                    <div class="error-message" id="ktpPhoto-error"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" id="kk-photo-label">KK (Family Card) Photo *</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="kkPhoto" name="kkPhoto" accept="image/*" required>
+                                        <label for="kkPhoto" class="file-label">
+                                            <span id="choose-kk">📷 Choose File or Take Photo</span>
+                                        </label>
+                                        <div class="file-preview" id="kkPhotoPreview"></div>
+                                    </div>
+                                    <div class="error-message" id="kkPhoto-error"></div>
+                                </div>
+                            </div>
+                            
+                            <h4 id="land-docs-title">Land Documents</h4>
+                            <div class="upload-section">
+                                <div class="form-group">
+                                    <label class="form-label" id="land-certificate-label">Land Certificate Photo</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="landCertificatePhoto" name="landCertificatePhoto" accept="image/*,application/pdf">
+                                        <label for="landCertificatePhoto" class="file-label">
+                                            <span id="choose-land-cert">📷 Choose File or Take Photo</span>
+                                        </label>
+                                        <div class="file-preview" id="landCertificatePhotoPreview"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" id="tax-payment-label">Land Tax Payment Proof (PBB)</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="taxPaymentProof" name="taxPaymentProof" accept="image/*,application/pdf">
+                                        <label for="taxPaymentProof" class="file-label">
+                                            <span id="choose-tax-proof">📷 Choose File or Take Photo</span>
+                                        </label>
+                                        <div class="file-preview" id="taxPaymentProofPreview"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h4 id="farm-photos-title">Farm Documentation</h4>
+                            <div class="upload-section">
+                                <div class="form-group">
+                                    <label class="form-label" id="farm-overview-label">Farm Overview Photos</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="farmOverviewPhotos" name="farmOverviewPhotos" accept="image/*" multiple>
+                                        <label for="farmOverviewPhotos" class="file-label">
+                                            <span id="choose-farm-overview">📷 Choose Files or Take Photos (Multiple)</span>
+                                        </label>
+                                        <div class="file-preview" id="farmOverviewPhotosPreview"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" id="tree-photos-label">Tree/Plantation Photos</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="treePhotos" name="treePhotos" accept="image/*" multiple>
+                                        <label for="treePhotos" class="file-label">
+                                            <span id="choose-tree-photos">📷 Choose Files or Take Photos (Multiple)</span>
+                                        </label>
+                                        <div class="file-preview" id="treePhotosPreview"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" id="fruit-photos-label">Fruit/Harvest Photos</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="fruitPhotos" name="fruitPhotos" accept="image/*" multiple>
+                                        <label for="fruitPhotos" class="file-label">
+                                            <span id="choose-fruit-photos">📷 Choose Files or Take Photos (Multiple)</span>
+                                        </label>
+                                        <div class="file-preview" id="fruitPhotosPreview"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h4 id="financial-docs-title">Financial Documents (Optional)</h4>
+                            <div class="upload-section">
+                                <div class="form-group">
+                                    <label class="form-label" id="bank-statement-label">Bank Statement</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="bankStatement" name="bankStatement" accept="image/*,application/pdf">
+                                        <label for="bankStatement" class="file-label">
+                                            <span id="choose-bank-statement">📷 Choose File or Take Photo</span>
+                                        </label>
+                                        <div class="file-preview" id="bankStatementPreview"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" id="income-proof-label">Income Proof Documents</label>
+                                    <div class="file-upload">
+                                        <input type="file" id="incomeProof" name="incomeProof" accept="image/*,application/pdf" multiple>
+                                        <label for="incomeProof" class="file-label">
+                                            <span id="choose-income-proof">📷 Choose Files or Take Photos (Multiple)</span>
+                                        </label>
+                                        <div class="file-preview" id="incomeProofPreview"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 8: GPS Plot Survey -->
+                <div class="form-step" id="step-8">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="gps-survey-title">GPS Plot Survey</h2>
+                            <p id="gps-survey-subtitle">Map your farm boundaries using GPS coordinates</p>
+                        </div>
+                        <div class="card__body">
+                            <div class="gps-controls">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="plotName" class="form-label" id="plot-name-label">Plot Name</label>
+                                        <input type="text" id="plotName" class="form-control" placeholder="e.g. Main Field, North Plot">
+                                    </div>
+                                    <div class="form-group">
+                                        <button type="button" class="btn btn--primary" id="startSurveyBtn">
+                                            <span id="start-survey-text">📍 Start GPS Survey</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="gps-info">
+                                    <div class="info-row">
+                                        <span id="gps-status-label">GPS Status:</span>
+                                        <span id="gpsStatus" class="status-value">Not Started</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span id="accuracy-status-label">Accuracy:</span>
+                                        <span id="accuracyStatus" class="status-value">-</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span id="points-collected-label">Points Collected:</span>
+                                        <span id="pointsCollected" class="status-value">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="gps-buttons" id="gpsButtons" style="display: none;">
+                                    <button type="button" class="btn btn--secondary" id="addPointBtn">
+                                        <span id="add-point-text">📍 Add Point</span>
+                                    </button>
+                                    <button type="button" class="btn btn--outline" id="undoPointBtn">
+                                        <span id="undo-point-text">↶ Undo Point</span>
+                                    </button>
+                                    <button type="button" class="btn btn--primary" id="finishSurveyBtn">
+                                        <span id="finish-survey-text">✓ Finish Survey</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="survey-results" id="surveyResults" style="display: none;">
+                                <h4 id="survey-results-title">Survey Results</h4>
+                                <div class="results-info">
+                                    <div class="result-item">
+                                        <span id="total-area-label">Total Area:</span>
+                                        <span id="totalArea" class="result-value">0 hectares</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span id="perimeter-label">Perimeter:</span>
+                                        <span id="perimeter" class="result-value">0 meters</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="coordinates-list" id="coordinatesList">
+                                <h5 id="coordinates-title">Coordinate Points</h5>
+                                <div class="coordinates-table" id="coordinatesTable">
+                                    <!-- Coordinates will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="multiple-plots" id="multiplePlots">
+                                <h4 id="multiple-plots-title">Multiple Plots</h4>
+                                <div class="plots-list" id="plotsList">
+                                    <!-- Multiple plots will be listed here -->
+                                </div>
+                                <button type="button" class="btn btn--outline btn--sm" id="addNewPlotBtn">
+                                    <span id="add-new-plot-text">+ Add Another Plot</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 9: Review and Submit -->
+                <div class="form-step" id="step-9">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 id="review-title">Review Information</h2>
+                            <p id="review-subtitle">Please review all information before submitting</p>
+                        </div>
+                        <div class="card__body">
+                            <div id="reviewContent" class="review-content">
+                                <!-- Review content will be populated by JavaScript -->
+                            </div>
+                            
+                            <div class="privacy-notice">
+                                <h4 id="privacy-title">Privacy Notice & Data Processing Consent</h4>
+                                <p id="privacy-text">By submitting this form, you consent to the collection, processing, and storage of your personal data for farmer registration and loan processing purposes. Your information will be handled in accordance with applicable data protection regulations and will be used only for legitimate business purposes.</p>
+                                
+                                <div class="consent-checkboxes">
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="privacyConsent" name="privacyConsent" required>
+                                            <span class="checkmark"></span>
+                                            <span id="privacy-consent-text">I agree to the privacy terms and data processing</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="kycConsent" name="kycConsent" required>
+                                            <span class="checkmark"></span>
+                                            <span id="kyc-consent-text">I confirm that all KYC information provided is accurate and complete</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="termsConsent" name="termsConsent" required>
+                                            <span class="checkmark"></span>
+                                            <span id="terms-consent-text">I agree to the terms and conditions of service</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn btn--outline" id="prevBtn" style="display: none;">
+                        <span id="prev-text">← Previous</span>
+                    </button>
+                    <div class="nav-center">
+                        <button type="button" class="btn btn--secondary" id="saveProgressBtn">
+                            <span id="save-progress-text">💾 Save Progress</span>
+                        </button>
+                    </div>
+                    <button type="button" class="btn btn--primary" id="nextBtn">
+                        <span id="next-text">Next →</span>
+                    </button>
+                    <button type="submit" class="btn btn--primary" id="submitBtn" style="display: none;">
+                        <span id="submit-text">📤 Submit Survey</span>
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <!-- Survey Management Modal -->
+        <div class="modal hidden" id="surveyModal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="survey-modal-title">Manage Surveys</h3>
+                </div>
+                <div class="modal-body">
+                    <div id="surveyList" class="survey-list">
+                        <!-- Survey list will be populated here -->
+                    </div>
+                    <div class="sync-section">
+                        <h4 id="sync-title">Data Synchronization</h4>
+                        <p id="sync-description">You have completed surveys ready to upload.</p>
+                        <button type="button" class="btn btn--primary" id="syncAllBtn">
+                            <span id="sync-all-text">🔄 Sync All Surveys</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--outline" id="closeSurveyModal">
+                        <span id="close-modal-text">Close</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="modal hidden" id="successModal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="success-title">Survey Submitted Successfully!</h3>
+                </div>
+                <div class="modal-body">
+                    <p id="success-message">Your farmer survey has been submitted successfully.</p>
+                    <div class="farmer-id">
+                        <strong><span id="farmer-id-label">Farmer ID:</span></strong>
+                        <span id="generatedFarmerId"></span>
+                    </div>
+                    <div class="submission-details">
+                        <p id="submission-time-label">Submitted: <span id="submissionTime"></span></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--outline" id="addAnotherSurvey">
+                        <span id="add-another-text">+ Add Another Survey</span>
+                    </button>
+                    <button type="button" class="btn btn--primary" id="closeSuccessModal">
+                        <span id="close-success-text">Close</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
